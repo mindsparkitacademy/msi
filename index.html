@@ -249,11 +249,59 @@ html{scrollbar-color:#2a3868 var(--bg)}
 @keyframes rise{from{opacity:.15;transform:translateY(30px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @media(prefers-reduced-motion:reduce){.hero *,.rv,.mq-t,.grad,.term,.herologo{animation:none!important}}
+
+/* ===== v2 redesign ===== */
+[hidden]{display:none!important}
+body::before{background:#fff}
+/* light bands: header, courses, founder, footer */
+.light{--bg:#f3f6fc;--bg2:#eaf0fa;--card:#fff;--ink:#0b1b3b;--mut:#4b5b7c;--line:#d9e2f1;--cy:#0a6aa8;--or:#e8700a;--or2:#c2540a;background:var(--bg);color:var(--ink)}
+header.light{background:#fff;box-shadow:0 1px 0 var(--line)}
+header.light .logo{color:var(--ink)}header.light nav a:hover{color:var(--or)}
+header.light nav .btn:hover{color:#1a0b00}
+header.light .burger{background:#fff;color:var(--ink)}
+.light .btn-o{color:var(--ink);background:#fff}.light .btn-o:hover{color:var(--cy);border-color:var(--cy)}
+.light .tag{color:#b45309;border-color:rgba(180,83,9,.4)}
+.light .meta span{background:#eef3fb}
+.light .course:hover{box-shadow:0 20px 44px -24px rgba(15,40,100,.4);border-color:#b9c8e6}
+.light .chip{background:#fff}.light .chip.on,.light .chip:hover{background:var(--or);color:#1a0b00;border-color:var(--or)}.light .path{background:#fff;border-color:#b9c8e6}
+.light .mq span{background:#fff}.light .mq span:hover{color:var(--ink)}
+.light .fname b,.light .fmission b{color:var(--ink)}.light .fquote p{color:var(--ink)}
+.light .fbadges span{background:#fff}.light .tphoto{box-shadow:0 30px 60px -30px rgba(15,40,100,.45)}
+footer.light{border-top:1px solid var(--line);background:#fff}footer.light .lg-full{border-radius:0}
+/* calmer motion: static headline, orb and card */
+.grad{background:linear-gradient(100deg,#ff8a1f,#ffc46b);-webkit-background-clip:text;background-clip:text;animation:none}
+.hero .orb{animation:none}.term{animation:up .9s .25s both}
+/* hero photo */
+.heroshot{position:relative;margin-bottom:46px;animation:up .9s .2s both}
+.heroshot img{display:block;width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(58,98,255,.55)}
+.playchip{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(7,11,26,.78);backdrop-filter:blur(8px);border:1px solid var(--line);font:600 .9rem var(--disp);color:#fff;transition:.2s}
+.playchip i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1a0b00;font-style:normal;font-size:.75rem}
+.playchip:hover{border-color:var(--or)}
+.term.mini{position:absolute;left:-26px;bottom:-34px;width:min(330px,78%)}
+.term.mini pre{padding:14px 16px;font-size:.85rem;line-height:1.7}
+/* gallery lightbox */
+.gal figure{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(3,6,18,.92);display:none;place-items:center;z-index:120;padding:20px;text-align:center;cursor:zoom-out}
+.lb.open{display:grid}.lb img{max-width:100%;max-height:78vh;border-radius:14px}.lb p{color:#fff;margin-top:12px;font-weight:600}
+.lb .x{color:#fff}
+/* student voices */
+.review{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.review p{font-size:1.02rem;margin-bottom:16px}.review b{display:block;font-family:var(--disp)}.review span{color:var(--mut);font-size:.9rem}
+/* mobile action bar */
+.mbar{display:none}
+@media(max-width:920px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(7,11,26,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .mbar a{text-align:center;padding:12px 6px;border-radius:12px;font:600 .92rem var(--disp);border:1px solid var(--line);color:#fff}
+ .mbar a.p{background:linear-gradient(135deg,var(--or),#ff5f1f);color:#1a0b00;border-color:transparent}
+ .wa{display:none}body{padding-bottom:74px}
+ .term.mini{left:12px;right:12px;width:auto;bottom:-40px}.heroshot{margin-bottom:58px}
+}
 </style>
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "MindSpark IT Academy", "description": "Computer, MS Office, programming, Tally Prime and design courses in Khandlana near Gangoh, Saharanpur.", "telephone": "+91 9761003773", "email": "mindsparkitacademy@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Village & Post Khandlana", "addressLocality": "Gangoh", "addressRegion": "Uttar Pradesh", "postalCode": "247341", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "hasMap": "https://maps.app.goo.gl/whT5tKcbhAEM7a2J7", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Courses", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Computer Basics (CBC)"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Word"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Excel"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "PowerPoint"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Programming"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Databases"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Tally Prime"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Photoshop"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "CorelDRAW"}}]}}</script>
 </head>
 <body>
-<header><div class="wrap nav">
+<header class="light"><div class="wrap nav">
   <a href="#top" class="logo"><span class="lg lg-mark" role="img" aria-label="MindSpark IT Academy logo"></span>MindSpark <small>IT Academy</small></a>
   <nav><ul id="menu">
     <li><a href="#why">Why Us</a></li><li><a href="#courses">Courses</a></li><li><a href="#method">Method</a></li>
@@ -272,27 +320,25 @@ html{scrollbar-color:#2a3868 var(--bg)}
     <div class="cta"><a class="btn btn-p" href="#contact">Enquire Now →</a><a class="btn btn-o" href="#courses">Explore Courses</a></div>
     <div class="trust"><span>Practical labs</span><span>Beginner friendly</span><span>Career focused</span><span>Small batches</span></div>
   </div>
-  <div>
-    <div class="term" aria-label="Sample learning path">
-      <div class="term-h"><i></i><i></i><i></i><span>mindspark@academy ~ learning-path</span></div>
-<pre><span class="c1">$</span> <span class="c2">start</span> --course <span class="c3">"Computer Basics"</span>
-<span class="c4">✓</span> mouse, keyboard, files, internet
-<span class="c1">$</span> <span class="c2">unlock</span> office-suite
+  <div class="heroshot">
+    <img src="images/class-room1.jpeg" alt="MindSpark IT Academy computer lab" fetchpriority="high">
+    <a class="playchip" href="#videos"><i>▶</i> Watch classroom tour</a>
+    <div class="term mini" aria-label="Sample learning path">
+      <div class="term-h"><i></i><i></i><i></i><span>learning-path</span></div>
+<pre><span class="c1">$</span> <span class="c2">start</span> <span class="c3">"Computer Basics"</span>
 <span class="c4">✓</span> Word · Excel · PowerPoint
-<span class="c1">$</span> <span class="c2">build</span> skills --track <span class="c3">"Coding + SQL"</span>
-<span class="c4">✓</span> logic, programs, databases
+<span class="c1">$</span> <span class="c2">build</span> <span class="c3">"Coding + SQL"</span>
 <span class="c1">$</span> <span class="c2">launch</span> career<span class="caret"></span></pre>
     </div>
-    <div class="herologo"><div class="lg lg-full" role="img" aria-label="MindSpark IT Academy logo"></div><p><b>MindSpark IT Academy</b>Where curiosity turns into skill.</p></div>
   </div>
 </div></section>
 
 <div class="mq first" aria-hidden="true"></div>
 
 <div class="wrap"><div class="stats">
-  <div class="stat rv"><b>9</b><span>job-focused courses</span></div>
-  <div class="stat rv"><b>100%</b><span>hands-on practice</span></div>
-  <div class="stat rv"><b>5</b><span>learning tracks</span></div>
+  <div class="stat rv"><b data-count="9">9</b><span>job-focused courses</span></div>
+  <div class="stat rv"><b data-count="100" data-suffix="%">100%</b><span>hands-on practice</span></div>
+  <div class="stat rv"><b data-count="5">5</b><span>learning tracks</span></div>
   <div class="stat rv"><b>Mon–Sat</b><span>10 AM – 6 PM</span></div>
 </div></div>
 
@@ -300,10 +346,9 @@ html{scrollbar-color:#2a3868 var(--bg)}
   <div class="center rv"><p class="eyebrow">Why MindSpark</p><h2 class="title">Learning that leads to real skills</h2>
   <p class="lead">We focus on doing, not just listening. Every concept is followed by practice on a computer.</p></div>
   <div class="grid3" id="why-grid"></div>
-  <div class="mq flat rev" data-items="Practical Learning|Beginner Friendly|Career-Focused Skills|Modern Technology|Hands-on Training|Personal Guidance" aria-hidden="true"></div>
 </div></section>
 
-<section id="courses"><div class="wrap">
+<section id="courses" class="light"><div class="wrap">
   <div class="center rv"><p class="eyebrow">Courses</p><h2 class="title">Find the right course for you</h2>
   <p class="lead">Five learning tracks. Open any course for topics, outcomes and who it is for.</p></div>
   <div class="mq flat rev" data-items="Windows|Typing|Formulas|Pivot Tables|Logic Building|SQL Queries|GST Billing|Ledgers|Layers &amp; Masks|Logo Design|Print Layouts|Debugging" aria-hidden="true"></div>
@@ -341,7 +386,6 @@ html{scrollbar-color:#2a3868 var(--bg)}
     <figure class="rv"><img src="images/class-room2.jpeg" alt="Our training setup" loading="lazy"><figcaption>02 · Our Setup</figcaption></figure>
     <figure class="rv"><img src="images/our-setup.jpg" alt="MindSpark IT Academy classroom" loading="lazy"><figcaption>03 · Our Classroom</figcaption></figure>
   </div>
-  <div class="mq flat" data-items="Computer Lab|Our Setup|Our Classroom|Practical Training|Modern Systems|Small Batches" aria-hidden="true"></div>
 </div></section>
 
 <section id="videos"><div class="wrap">
@@ -350,7 +394,7 @@ html{scrollbar-color:#2a3868 var(--bg)}
   <div class="vgrid" id="vgrid"><div class="player rv" id="player"></div><div class="vlist" id="vlist"></div></div>
 </div></section>
 
-<section id="trainer"><div class="wrap trainer">
+<section id="trainer" class="light"><div class="wrap trainer">
   <div class="tphoto rv"><img src="images/myself.jpeg" alt="Founder of MindSpark IT Academy" loading="lazy"></div>
   <div class="ttext rv"><p class="eyebrow">Meet the Founder</p><h2 class="title">Learn from an Industry Expert</h2>
   <div class="fname"><b>Sumit Sharma</b><span>Founder &amp; Lead Trainer | MindSpark IT Academy</span></div>
@@ -362,6 +406,11 @@ html{scrollbar-color:#2a3868 var(--bg)}
   <p class="fmission"><b>Our mission:</b> to bridge the gap between classroom learning and industry expectations, giving students the skills, confidence and practical knowledge to succeed in IT.</p>
   <a class="btn btn-p" href="#contact">Talk to Us →</a>
   </div>
+</div></section>
+
+<section id="reviews" hidden><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Student voices</p><h2 class="title">What our students say</h2></div>
+  <div class="grid3" id="rv-grid"></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -389,7 +438,7 @@ html{scrollbar-color:#2a3868 var(--bg)}
     </form>
     <div class="info">
       <div class="ic big rv"><b>Call or WhatsApp</b><span class="num">+91 9761003773</span>
-        <div class="row"><a class="btn btn-p" href="https://api.whatsapp.com/send?phone=919761003773" target="_blank" rel="noopener">WhatsApp Us</a></div></div>
+        <div class="row"><a class="btn btn-p" href="https://api.whatsapp.com/send?phone=919761003773" target="_blank" rel="noopener">WhatsApp Us</a><a class="btn btn-o" href="tel:+919761003773">Call Now</a></div></div>
       <div class="ic rv"><b>Visit us</b>Village &amp; Po- Khandlana, near Gangoh, Saharanpur, Uttar Pradesh, India</div>
       <div class="ic rv"><b>Email</b><a class="l" href="mailto:mindsparkitacademy@gmail.com">mindsparkitacademy@gmail.com</a></div>
       <div class="ic rv"><b>Opening hours</b>Mon – Sat: 10:00 AM – 6:00 PM</div>
@@ -404,12 +453,13 @@ html{scrollbar-color:#2a3868 var(--bg)}
     <iframe title="MindSpark IT Academy location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=MindSpark+IT+Academy,+Village+%26+Post,+Khandlana,+Gangoh,+Uttar+Pradesh+247341&amp;z=15&amp;output=embed"></iframe>
   </div>
 </div></section>
-<div class="mq rev" data-items="Admissions open|Enrol today|Beginner friendly batches|Mon–Sat 10 AM – 6 PM|Start your IT career" aria-hidden="true" style="border-bottom:0"></div>
 </main>
 
-<footer><div class="wrap"><div class="lg lg-full" role="img" aria-label="MindSpark IT Academy logo"></div>
+<footer class="light"><div class="wrap"><div class="lg lg-full" role="img" aria-label="MindSpark IT Academy logo"></div>
 <nav class="flinks" aria-label="Footer"><a href="#why">Why Us</a><a href="#courses">Courses</a><a href="#method">Method</a><a href="#campus">Campus</a><a href="#videos">Videos</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <p>Village &amp; Po- Khandlana, near Gangoh, Saharanpur, Uttar Pradesh</p><p>© 2026 MindSpark IT Academy. All rights reserved.</p></div></footer>
+<div class="mbar"><a href="tel:+919761003773">Call Now</a><a href="https://api.whatsapp.com/send?phone=919761003773" target="_blank" rel="noopener">WhatsApp</a><a class="p" href="#contact">Enquire</a></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><div><img alt=""><p></p></div></div>
 <a class="wa" href="https://api.whatsapp.com/send?phone=919761003773" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
 
 <div class="modal" id="modal"><div class="mbox"><button class="x" id="xbtn" aria-label="Close">×</button><div id="mc"></div></div></div>
@@ -525,6 +575,23 @@ document.getElementById('enq').onsubmit=e=>{e.preventDefault();const f=new FormD
  const t=encodeURIComponent(`Hello MindSpark IT Academy,\nName: ${f.get('n')}\nPhone: ${f.get('p')}\nCourse: ${f.get('c')}\nMessage: ${f.get('m')}`);
  const a=document.getElementById('wa-send');a.href='https://api.whatsapp.com/send?phone=919761003773&text='+t;a.classList.add('show')};
 document.querySelectorAll('.mq[data-items]').forEach(m=>{const a=m.dataset.items.split('|');m.innerHTML='<div class="mq-t">'+[...a,...a].map(w=>'<span>'+w+'</span>').join('')+'</div>'});
+
+/* stats count-up */
+(function(){const els=document.querySelectorAll('.stat b[data-count]');
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let s=null;
+  const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1200,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ els.forEach(el=>io.observe(el))})();
+/* gallery lightbox */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('p');
+document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{const im=f.querySelector('img');if(!im)return;
+ lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+/* student voices: add items like {name:"Student name",course:"MS Excel",text:"Short review"} and the section appears */
+const REVIEWS=[];
+if(REVIEWS.length){document.getElementById('rv-grid').innerHTML=REVIEWS.map(r=>`<div class="review rv"><p>“${r.text}”</p><b>${r.name}</b><span>${r.course}</span></div>`).join('');document.getElementById('reviews').hidden=false}
 </script>
 
 </body>
