@@ -191,6 +191,19 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 .ai svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ai.sm{width:46px;height:46px;font-size:1.3rem;border-radius:12px}.ai.sm svg{width:24px;height:24px}
 .course:hover .ai{transform:rotate(-6deg) scale(1.08)}
+.vgrid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:44px;max-width:920px;margin-left:auto;margin-right:auto}
+.vgrid.multi{grid-template-columns:2fr 1fr;max-width:none}.vgrid>*{min-width:0}
+.player{aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#050816;box-shadow:0 30px 70px -35px rgba(58,98,255,.6)}
+.player video,.player iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.vfake{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut);background:radial-gradient(circle at 50% 40%,rgba(255,138,31,.18),transparent 60%),#0a1126}
+.vfake b{display:block;color:#fff;font:700 1.2rem var(--disp);margin-bottom:6px}
+.player.ig{aspect-ratio:auto;height:min(78vh,680px);max-width:400px;width:100%;margin:0 auto}
+.vlist{display:none;gap:12px;align-content:start}.vgrid.multi .vlist{display:grid}
+.vitem{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;transition:.2s;width:100%}
+.vitem:hover,.vitem.on{border-color:var(--or)}
+.vitem i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1a0b00;font-style:normal}
+.vitem b{display:block;font:700 .95rem var(--disp)}.vitem small{color:var(--mut);font-size:.9rem}
+@media(max-width:920px){.vgrid.multi{grid-template-columns:1fr}}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px rgba(63,224,255,.25),0 40px 90px -25px rgba(58,98,255,.8)}}
@@ -212,7 +225,7 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
   <a href="#top" class="logo"><span class="lg lg-mark" role="img" aria-label="MindSpark IT Academy logo"></span>MindSpark <small>IT Academy</small></a>
   <nav><ul id="menu">
     <li><a href="#why">Why Us</a></li><li><a href="#courses">Courses</a></li><li><a href="#method">Method</a></li>
-    <li><a href="#campus">Campus</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+    <li><a href="#campus">Campus</a></li><li><a href="#videos">Videos</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
     <li><a class="btn btn-p" href="#contact">Enquire Now</a></li>
   </ul></nav>
   <button class="burger" id="burger" aria-label="Open menu">☰</button>
@@ -295,11 +308,14 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
     <figure class="rv"><div class="ph" style="--g1:rgba(58,98,255,.5)"></div><figcaption>01 · Computer Lab</figcaption></figure>
     <figure class="rv"><div class="ph" style="--g1:rgba(255,138,31,.45)"></div><figcaption>02 · Our Setup</figcaption></figure>
     <figure class="rv"><div class="ph" style="--g1:rgba(63,224,255,.4)"></div><figcaption>03 · Academy Exterior</figcaption></figure>
-    <figure class="rv"><div class="ph" style="--g1:rgba(52,211,153,.4)"></div><figcaption>04 · Coding Zone</figcaption></figure>
-    <figure class="rv"><div class="ph" style="--g1:rgba(255,95,87,.4)"></div><figcaption>05 · Hardware Workshop</figcaption></figure>
-    <figure class="rv"><div class="ph" style="--g1:rgba(167,139,250,.45)"></div><figcaption>06 · Student Common Area</figcaption></figure>
   </div>
-  <div class="mq flat" data-items="Computer Lab|Coding Zone|Hardware Workshop|Student Common Area|Practical Training|Modern Systems" aria-hidden="true"></div>
+  <div class="mq flat" data-items="Computer Lab|Our Setup|Academy Exterior|Practical Training|Modern Systems|Small Batches" aria-hidden="true"></div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Academy videos</p><h2 class="title">See MindSpark in action</h2>
+  <p class="lead">Take a video tour of our classrooms, lab and training setup before you visit.</p></div>
+  <div class="vgrid" id="vgrid"><div class="player rv" id="player"></div><div class="vlist" id="vlist"></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -440,6 +456,21 @@ document.getElementById('mc').onclick=e=>{const a=e.target.closest('[data-enq]')
 document.getElementById('xbtn').onclick=closeM;
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+/* Academy videos. Add more items: {t:"Title",d:"Short description",type:"mp4",src:"https://.../file.mp4"} or {t:"Title",d:"...",type:"youtube",id:"YOUTUBE_VIDEO_ID"} */
+const PREVIEW=false;
+const VIDEOS=[{t:"Classroom Tour",d:"Walk through our classroom and learning space.",type:"mp4",src:"videos/classroom-tour.mp4",poster:"videos/poster.jpg"},{t:"Our Training Setup",d:"See our computer lab and training setup.",type:"mp4",src:"videos/training-setup.mp4",poster:"videos/poster-setup.jpg"}];
+const player=document.getElementById('player'),vlist=document.getElementById('vlist');
+function playV(i){const v=VIDEOS[i];
+ if(PREVIEW){player.innerHTML=`<div class="vfake"><div><b>${v.t}</b>The video plays here on your hosted site.</div></div>`}
+ else if(v.type==='instagram'){player.innerHTML=`<iframe title="${v.t}" src="https://www.instagram.com/reel/${v.id}/embed/" allowfullscreen loading="lazy" scrolling="no"></iframe>`}
+ else if(v.type==='youtube'){player.innerHTML=`<iframe title="${v.t}" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
+ else{player.innerHTML=`<video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.src}"></video>`}
+ player.classList.toggle('ig',v.type==='instagram');
+ vlist.querySelectorAll('.vitem').forEach((b,j)=>b.classList.toggle('on',j===i))}
+if(VIDEOS.length>1){document.getElementById('vgrid').classList.add('multi');
+ vlist.innerHTML=VIDEOS.map((v,i)=>`<button class="vitem" data-i="${i}"><i>▶</i><span><b>${v.t}</b><small>${v.d}</small></span></button>`).join('');
+ vlist.onclick=e=>{const b=e.target.closest('.vitem');if(b)playV(+b.dataset.i)}}
+playV(0);
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
