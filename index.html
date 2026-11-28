@@ -187,6 +187,10 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 .maphead .row{display:flex;gap:10px;flex-wrap:wrap}.maphead .btn{padding:11px 20px;font-size:.95rem}
 .mapcard iframe{display:block;width:100%;height:380px;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.7) brightness(.95);border-top:1px solid var(--line)}
 .mapfake{height:260px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);border-top:1px solid var(--line);background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/36px 36px,#0a1126}
+.ai{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;flex:none;font:800 1.6rem/1 var(--disp);color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 10px 24px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.3);transition:.3s}
+.ai svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai.sm{width:46px;height:46px;font-size:1.3rem;border-radius:12px}.ai.sm svg{width:24px;height:24px}
+.course:hover .ai{transform:rotate(-6deg) scale(1.08)}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px rgba(63,224,255,.25),0 40px 90px -25px rgba(58,98,255,.8)}}
@@ -405,9 +409,16 @@ const W=[["Practical Learning","Every class includes lab time on our own compute
 ["Personal Guidance","Small groups mean your trainer knows your progress and helps you at your pace.","M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-5M18 15c2 .5 3 2 3 4"]];
 document.getElementById('why-grid').innerHTML=W.map(w=>`<div class="rv feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="${w[2]}"/></svg></div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 document.querySelector('.mq.first').dataset.items=C.map(c=>c.n).concat(["Hands-on labs","Beginner friendly","Career focused"]).join('|');
+/* App-style icon tiles in each program's colours (simplified, not official logos) */
+const IC={cbc:["#0ea5e9","#2563eb",'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'],
+word:["#2b79d6","#1e4fa3","W"],excel:["#21a366","#107c41","X"],ppt:["#ff7043","#c43e1c","P"],
+prog:["#6366f1","#312e81",'<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'],
+db:["#38bdf8","#0369a1",'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>'],
+tally:["#f5a623","#d9480f","T"],ps:["#0a2a4a","#001e36","Ps"],cdr:["#4ade80","#15803d","C"]};
+function ico(c,cls=''){const [a,b,g]=IC[c.id];return `<span class="ai ${cls}" style="--c:${a};--c2:${b}${c.id==='ps'?';color:#31a8ff;border:1.5px solid #31a8ff':''}" aria-hidden="true">${g}</span>`}
 const cards=document.getElementById('cards'),sel=document.getElementById('csel');
 function render(f){cards.innerHTML=C.filter(c=>f==='all'||c.cat===f).map(c=>`
-<article class="course rv"><div class="top"><span class="code">${c.c}</span>${c.tag?`<span class="tag">${c.tag}</span>`:''}</div>
+<article class="course rv"><div class="top">${ico(c)}${c.tag?`<span class="tag">${c.tag}</span>`:''}</div>
 <h3>${c.n}</h3><div class="meta"><span>⏱ ${c.dur}</span><span>${c.lvl}</span></div>
 <p>${c.d}</p><ul class="skills">${c.k.map(s=>`<li>${s}</li>`).join('')}</ul>
 <button class="btn btn-o" data-open="${c.id}">View details</button></article>`).join('')}
@@ -417,7 +428,7 @@ document.getElementById('filters').onclick=e=>{const b=e.target.closest('.chip')
  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)};
 cards.onclick=e=>{const b=e.target.closest('[data-open]');if(b)openM(b.dataset.open)};
 function openM(id){const c=C.find(x=>x.id===id);
- document.getElementById('mc').innerHTML=`<div><p class="eyebrow">${lab[c.cat]}</p><h3>${c.n}</h3>
+ document.getElementById('mc').innerHTML=`<div><p class="eyebrow">${lab[c.cat]}</p><h3 style="display:flex;align-items:center;gap:14px">${ico(c,'sm')}${c.n}</h3>
  <div class="pills"><span>⏱ ${c.dur}</span><span>${c.lvl}</span><span>Hands-on labs</span></div><p>${c.d}</p>
  <h4>What you will learn</h4><ul>${c.topics.map(t=>`<li>${t}</li>`).join('')}</ul>
  <h4>Outcomes</h4><ul>${c.out.map(t=>`<li>${t}</li>`).join('')}</ul>
