@@ -181,6 +181,12 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 .mq span{font:500 .9rem var(--body);color:var(--mut);border:1px solid var(--line);padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.03);white-space:nowrap;margin-right:12px;transition:.2s}
 .mq span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:middle}
 .mq span:hover{color:#fff;border-color:var(--or)}
+.mapcard{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px}
+.maphead>div{min-width:0}.maphead b{display:block;font-family:var(--disp);font-size:1.2rem;margin-bottom:4px}.maphead span{color:var(--mut);font-size:.95rem}
+.maphead .row{display:flex;gap:10px;flex-wrap:wrap}.maphead .btn{padding:11px 20px;font-size:.95rem}
+.mapcard iframe{display:block;width:100%;height:380px;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.7) brightness(.95);border-top:1px solid var(--line)}
+.mapfake{height:260px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);border-top:1px solid var(--line);background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/36px 36px,#0a1126}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px rgba(63,224,255,.25),0 40px 90px -25px rgba(58,98,255,.8)}}
@@ -322,6 +328,15 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
       <div class="ic rv"><b>Email</b><a class="l" href="mailto:mindsparkitacademy@gmail.com">mindsparkitacademy@gmail.com</a></div>
       <div class="ic rv"><b>Opening hours</b>Mon – Sat: 10:00 AM – 6:00 PM</div>
     </div>
+  </div>
+  <div class="mapcard rv">
+    <div class="maphead">
+      <div><b>Find us on the map</b><span>Village &amp; Po- Khandlana, near Gangoh, Saharanpur, Uttar Pradesh</span></div>
+      <div class="row"><a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Khandlana+Gangoh+Saharanpur+Uttar+Pradesh" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=Khandlana+Gangoh+Saharanpur+Uttar+Pradesh" target="_blank" rel="noopener">Get Directions</a></div>
+    </div>
+    <iframe title="MindSpark IT Academy location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen 
+    src="https://maps.app.goo.gl/whT5tKcbhAEM7a2J7"></iframe>
   </div>
 </div></section>
 <div class="mq rev" data-items="Admissions open|Enrol today|Beginner friendly batches|Mon–Sat 10 AM – 6 PM|Start your IT career" aria-hidden="true" style="border-bottom:0"></div>
