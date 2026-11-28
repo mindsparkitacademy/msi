@@ -296,6 +296,33 @@ footer.light{border-top:1px solid var(--line);background:#fff}footer.light .lg-f
  .wa{display:none}body{padding-bottom:74px}
  .term.mini{left:12px;right:12px;width:auto;bottom:-40px}.heroshot{margin-bottom:58px}
 }
+
+/* ===== coding visuals ===== */
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.95;pointer-events:none}
+#tech{background:var(--bg2);border-block:1px solid var(--line)}
+.techgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:48px;align-items:stretch}.techgrid>*{min-width:0}
+.editor{background:#050816;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -35px rgba(58,98,255,.6);display:flex;flex-direction:column}
+.ed-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0a1126;flex-wrap:wrap}
+.ed-top>i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.ed-top>i:nth-child(2){background:#febc2e}.ed-top>i:nth-child(3){background:#28c840}
+.tabs{display:flex;gap:6px;margin-left:12px}
+.tab{background:none;border:1px solid transparent;color:var(--mut);font:600 .85rem var(--tm);padding:5px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+.tab.on,.tab:hover{color:#fff;border-color:var(--line);background:rgba(255,255,255,.05)}
+#code{font:.92rem/1.8 var(--tm);padding:20px 22px;min-height:230px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6dcff;flex:1}
+.out{font:.85rem var(--tm);padding:12px 22px;border-top:1px dashed var(--line);color:var(--mut);min-height:48px;background:#070c1e}
+.out b{color:#34d399;font-weight:500}.out.show{animation:up .5s both}
+.k{color:#ff8a1f}.s{color:#34d399}.f{color:#3fe0ff}.cm{color:#6b7aa8}.n{color:#ffc46b}
+.nnbox{background:linear-gradient(160deg,var(--card),#080e22);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+#nn{width:100%;height:auto;flex:1}
+#nn .ln{stroke:#3a62ff;stroke-width:1;opacity:.45;stroke-dasharray:3 7;animation:flow 2.4s linear infinite}
+#nn .ln.hot{stroke:#ff8a1f;opacity:.9;stroke-width:1.6}
+#nn circle{fill:#0b1226;stroke:#3fe0ff;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:glow 2.6s ease-in-out infinite}
+#nn circle.o{stroke:#ff8a1f}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes glow{50%{transform:scale(1.35);fill:rgba(63,224,255,.35)}}
+.nnchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nnchips span{font:600 .85rem var(--body);color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+@media(max-width:920px){.techgrid{grid-template-columns:1fr}#code{min-height:210px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){#nn .ln,#nn circle{animation:none}}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "MindSpark IT Academy", "description": "Computer, MS Office, programming, Tally Prime and design courses in Khandlana near Gangoh, Saharanpur.", "telephone": "+91 9761003773", "email": "mindsparkitacademy@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Village & Post Khandlana", "addressLocality": "Gangoh", "addressRegion": "Uttar Pradesh", "postalCode": "247341", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "hasMap": "https://maps.app.goo.gl/whT5tKcbhAEM7a2J7", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Courses", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Computer Basics (CBC)"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Word"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Excel"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "PowerPoint"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Programming"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Databases"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Tally Prime"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Photoshop"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "CorelDRAW"}}]}}</script>
@@ -312,7 +339,7 @@ footer.light{border-top:1px solid var(--line);background:#fff}footer.light .lg-f
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="orb"></div><div class="wrap hero-g">
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="orb"></div><div class="wrap hero-g">
   <div>
     <span class="pill"><b class="live"><i></i>Admissions Open</b><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Khandlana, Saharanpur</span></span>
     <h1>Learn the skills that <span class="grad">power tomorrow's careers</span></h1>
@@ -325,7 +352,7 @@ footer.light{border-top:1px solid var(--line);background:#fff}footer.light .lg-f
     <a class="playchip" href="#videos"><i>▶</i> Watch classroom tour</a>
     <div class="term mini" aria-label="Sample learning path">
       <div class="term-h"><i></i><i></i><i></i><span>learning-path</span></div>
-<pre><span class="c1">$</span> <span class="c2">start</span> <span class="c3">"Computer Basics"</span>
+<pre id="hpre"><span class="c1">$</span> <span class="c2">start</span> <span class="c3">"Computer Basics"</span>
 <span class="c4">✓</span> Word · Excel · PowerPoint
 <span class="c1">$</span> <span class="c2">build</span> <span class="c3">"Coding + SQL"</span>
 <span class="c1">$</span> <span class="c2">launch</span> career<span class="caret"></span></pre>
@@ -341,6 +368,23 @@ footer.light{border-top:1px solid var(--line);background:#fff}footer.light .lg-f
   <div class="stat rv"><b data-count="5">5</b><span>learning tracks</span></div>
   <div class="stat rv"><b>Mon–Sat</b><span>10 AM – 6 PM</span></div>
 </div></div>
+
+<section id="tech"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Coding &amp; technology</p><h2 class="title">Where learning meets real technology</h2>
+  <p class="lead">From your first line of code to databases and data-driven programs, you practise on real systems with a trainer beside you.</p></div>
+  <div class="techgrid">
+    <div class="editor rv" aria-label="Animated code example">
+      <div class="ed-top"><i></i><i></i><i></i>
+        <div class="tabs" role="tablist"><button class="tab on" data-l="java" role="tab">Java</button><button class="tab" data-l="py" role="tab">Python</button><button class="tab" data-l="sql" role="tab">SQL</button></div></div>
+      <pre id="code"></pre>
+      <div class="out" id="out"></div>
+    </div>
+    <div class="nnbox rv" aria-hidden="true">
+      <svg id="nn" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="nnchips"><span>Logic</span><span>Code</span><span>Data</span><span>Projects</span></div>
+    </div>
+  </div>
+</div></section>
 
 <section id="why"><div class="wrap">
   <div class="center rv"><p class="eyebrow">Why MindSpark</p><h2 class="title">Learning that leads to real skills</h2>
@@ -592,6 +636,73 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 /* student voices: add items like {name:"Student name",course:"MS Excel",text:"Short review"} and the section appears */
 const REVIEWS=[];
 if(REVIEWS.length){document.getElementById('rv-grid').innerHTML=REVIEWS.map(r=>`<div class="review rv"><p>“${r.text}”</p><b>${r.name}</b><span>${r.course}</span></div>`).join('');document.getElementById('reviews').hidden=false}
+
+/* ===== coding visuals: network canvas, typing code ===== */
+(function(){
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* hero: moving network of dots (AI / connections look) */
+const cv=document.getElementById('net');
+if(cv&&!RM){const ctx=cv.getContext('2d');let W=0,H=0,pts=[],raf=0,vis=true;
+ function size(){const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  pts=Array.from({length:innerWidth<700?26:54},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,o:Math.random()<.3}))}
+ function draw(){ctx.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<pts.length;i++){const a=pts[i];
+   for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+    if(d<14400){ctx.strokeStyle='rgba(120,150,255,'+(.25*(1-d/14400))+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+   ctx.fillStyle=a.o?'rgba(255,138,31,.85)':'rgba(63,224,255,.7)';ctx.beginPath();ctx.arc(a.x,a.y,a.o?2.2:1.8,0,6.283);ctx.fill()}
+  raf=requestAnimationFrame(draw)}
+ const go=()=>{cancelAnimationFrame(raf);if(vis&&!document.hidden)draw()};
+ size();go();
+ addEventListener('resize',()=>{size();go()});
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(cv.parentElement);
+ document.addEventListener('visibilitychange',go);
+}
+/* typing helper: reveals highlighted HTML one character at a time */
+function typeHTML(el,html,speed,done){let i=0,out='',stop=false;
+ (function step(){if(stop)return;
+  if(i>=html.length){el.innerHTML=out;done&&done();return}
+  if(html[i]==='<'){const j=html.indexOf('>',i);out+=html.slice(i,j+1);i=j+1;return step()}
+  if(html[i]==='&'){const j=html.indexOf(';',i);out+=html.slice(i,j+1);i=j+1}else out+=html[i++];
+  el.innerHTML=out+'<span class="caret"></span>';setTimeout(step,speed+Math.random()*speed)})();
+ return()=>{stop=true}}
+/* hero terminal cycles through learning paths */
+const hp=document.getElementById('hpre');
+if(hp&&!RM){
+ const L=[
+  '<span class="c1">$</span> <span class="c2">start</span> <span class="c3">"Computer Basics"</span>\n<span class="c4">✓</span> Word · Excel · PowerPoint\n<span class="c1">$</span> <span class="c2">build</span> <span class="c3">"Coding + SQL"</span>\n<span class="c1">$</span> <span class="c2">launch</span> career',
+  '<span class="c1">$</span> <span class="c2">learn</span> <span class="c3">"Java"</span>\n<span class="c4">✓</span> logic, loops, functions\n<span class="c1">$</span> <span class="c2">build</span> <span class="c3">"Full-Stack App"</span>\n<span class="c1">$</span> <span class="c2">deploy</span> project',
+  '<span class="c1">$</span> <span class="c2">open</span> <span class="c3">"Tally Prime"</span>\n<span class="c4">✓</span> ledgers, vouchers, GST\n<span class="c1">$</span> <span class="c2">create</span> <span class="c3">"Invoice"</span>\n<span class="c1">$</span> <span class="c2">print</span> report'];
+ let n=0;(function run(){typeHTML(hp,L[n%L.length],28,()=>setTimeout(()=>{n++;run()},2600))})();
+}
+/* coding section: tabbed editor with typing + output */
+const code=document.getElementById('code'),out=document.getElementById('out');
+if(code){
+ const S={
+  java:{h:'<span class="k">public class</span> <span class="f">Student</span> {\n  <span class="k">public static void</span> <span class="f">main</span>(String[] args) {\n    String skill = <span class="s">"Java"</span>;\n    System.out.<span class="f">println</span>(<span class="s">"Learning "</span> + skill);\n  }\n}',o:'Learning Java'},
+  py:{h:'<span class="cm"># a tiny prediction model</span>\n<span class="k">def</span> <span class="f">predict</span>(hours):\n    <span class="k">return</span> <span class="n">40</span> + <span class="n">8</span> * hours\n\n<span class="f">print</span>(<span class="f">predict</span>(<span class="n">6</span>))',o:'88'},
+  sql:{h:'<span class="k">SELECT</span> name, course\n<span class="k">FROM</span> students\n<span class="k">WHERE</span> course = <span class="s">\'Excel\'</span>\n<span class="k">ORDER BY</span> name;',o:'3 rows returned'}};
+ const keys=Object.keys(S),tabs=[...document.querySelectorAll('.tab')];
+ let cur=0,cancel=null,timer=0,seen=false;
+ function plain(k){code.innerHTML=S[k].h;out.innerHTML='<b>▶ Output:</b> '+S[k].o}
+ function show(i){clearTimeout(timer);cancel&&cancel();cur=i;const k=keys[i];
+  tabs.forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(RM){plain(k);return}
+  out.className='out';out.innerHTML='';
+  cancel=typeHTML(code,S[k].h,16,()=>{out.innerHTML='<b>▶ Output:</b> '+S[k].o;out.className='out show';timer=setTimeout(()=>show((i+1)%keys.length),3600)})}
+ tabs.forEach((b,j)=>b.onclick=()=>show(j));
+ plain('java');
+ new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!seen){seen=true;show(0)}}else if(seen){clearTimeout(timer);cancel&&cancel();seen=false;plain(keys[cur])}},{threshold:.35}).observe(code.parentElement);
+}
+/* neural network graphic */
+const nn=document.getElementById('nn');
+if(nn){const layers=[3,5,5,2],xs=[55,160,265,350],NS='http://www.w3.org/2000/svg',pos=[];
+ layers.forEach((c,l)=>{pos[l]=[];for(let k=0;k<c;k++)pos[l].push([xs[l],150+(k-(c-1)/2)*52])});
+ let h='',d=0;
+ for(let l=0;l<layers.length-1;l++)for(const a of pos[l])for(const b of pos[l+1]){const hot=(d%7===0);h+='<line class="ln'+(hot?' hot':'')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="animation-delay:'+(-(d%9)*.27)+'s"/>';d++}
+ let q=0;for(const L of pos)for(const p of L){h+='<circle class="'+(q%5===0?'o':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="8" style="animation-delay:'+(-(q%8)*.33)+'s"/>';q++}
+ nn.innerHTML=h}
+})();
 </script>
 
 </body>
