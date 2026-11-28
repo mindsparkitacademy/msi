@@ -204,6 +204,15 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 .vitem i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1a0b00;font-style:normal}
 .vitem b{display:block;font:700 .95rem var(--disp)}.vitem small{color:var(--mut);font-size:.9rem}
 @media(max-width:920px){.vgrid.multi{grid-template-columns:1fr}}
+.gal img,.tphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.06)}
+.trainer{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}.trainer>*{min-width:0}
+.tphoto{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 70px -25px rgba(255,138,31,.55)}
+.tphoto .ph{position:absolute;inset:0;background:linear-gradient(135deg,#0d1636,#08101f)}
+.ttext .title{margin-bottom:16px}.ttext p{color:var(--mut);margin-bottom:20px;max-width:560px}
+.ttext ul{list-style:none;margin-bottom:28px;display:grid;gap:10px}
+.ttext li{padding-left:28px;position:relative}.ttext li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+@media(max-width:920px){.trainer{grid-template-columns:1fr;gap:32px}}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px rgba(63,224,255,.25),0 40px 90px -25px rgba(58,98,255,.8)}}
@@ -305,17 +314,25 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
   <div class="center rv"><p class="eyebrow">Training centre</p><h2 class="title">Inside MindSpark IT Academy</h2>
   <p class="lead">Our classroom, computer systems and learning environment in Khandlana.</p></div>
   <div class="gal">
-    <figure class="rv"><div class="ph" style="--g1:rgba(58,98,255,.5)"></div><figcaption>01 · Computer Lab</figcaption></figure>
-    <figure class="rv"><div class="ph" style="--g1:rgba(255,138,31,.45)"></div><figcaption>02 · Our Setup</figcaption></figure>
-    <figure class="rv"><div class="ph" style="--g1:rgba(63,224,255,.4)"></div><figcaption>03 · Academy Exterior</figcaption></figure>
+    <figure class="rv"><img src="images/class-room1.jpeg" alt="MindSpark IT Academy computer lab" loading="lazy"><figcaption>01 · Computer Lab</figcaption></figure>
+    <figure class="rv"><img src="images/class-room2.jpeg" alt="Our training setup" loading="lazy"><figcaption>02 · Our Setup</figcaption></figure>
+    <figure class="rv"><img src="images/our-setup.png" alt="MindSpark IT Academy classroom" loading="lazy"><figcaption>03 · Our Classroom</figcaption></figure>
   </div>
-  <div class="mq flat" data-items="Computer Lab|Our Setup|Academy Exterior|Practical Training|Modern Systems|Small Batches" aria-hidden="true"></div>
+  <div class="mq flat" data-items="Computer Lab|Our Setup|Our Classroom|Practical Training|Modern Systems|Small Batches" aria-hidden="true"></div>
 </div></section>
 
 <section id="videos"><div class="wrap">
   <div class="center rv"><p class="eyebrow">Academy videos</p><h2 class="title">See MindSpark in action</h2>
   <p class="lead">Take a video tour of our classrooms, lab and training setup before you visit.</p></div>
   <div class="vgrid" id="vgrid"><div class="player rv" id="player"></div><div class="vlist" id="vlist"></div></div>
+</div></section>
+
+<section id="trainer"><div class="wrap trainer">
+  <div class="tphoto rv"><img src="images/myself.jpg" alt="Your trainer at MindSpark IT Academy" loading="lazy"></div>
+  <div class="ttext rv"><p class="eyebrow">Meet your trainer</p><h2 class="title">Learn by doing, with personal guidance</h2>
+  <p>At MindSpark IT Academy every topic is followed by practice on a real computer, in small batches where your trainer knows your progress and helps you at your pace.</p>
+  <ul><li>Hands-on practice in every class</li><li>Beginner friendly, step by step</li><li>Skills chosen for real jobs and businesses</li></ul>
+  <a class="btn btn-p" href="#contact">Enquire Now →</a></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -458,7 +475,7 @@ document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 /* Academy videos. Add more items: {t:"Title",d:"Short description",type:"mp4",src:"https://.../file.mp4"} or {t:"Title",d:"...",type:"youtube",id:"YOUTUBE_VIDEO_ID"} */
 const PREVIEW=false;
-const VIDEOS=[{t:"Classroom Tour",d:"Walk through our classroom and learning space.",type:"mp4",src:"videos/classroom-tour.mp4",poster:"videos/poster.jpg"},{t:"Our Training Setup",d:"See our computer lab and training setup.",type:"mp4",src:"videos/training-setup.mp4",poster:"videos/poster-setup.jpg"}];
+const VIDEOS=[{t:"Classroom Tour",d:"Walk through our classroom and learning space.",type:"mp4",src:"videos/classroom-tour.mp4",poster:"images/poster.jpg"},{t:"Our Training Setup",d:"See our computer lab and training setup.",type:"mp4",src:"videos/training-setup.mp4",poster:"images/our-setup.jpg"}];
 const player=document.getElementById('player'),vlist=document.getElementById('vlist');
 function playV(i){const v=VIDEOS[i];
  if(PREVIEW){player.innerHTML=`<div class="vfake"><div><b>${v.t}</b>The video plays here on your hosted site.</div></div>`}
