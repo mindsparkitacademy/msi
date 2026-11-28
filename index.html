@@ -6,7 +6,7 @@
 <title>MindSpark IT Academy</title>
 <meta name="description" content="Computer, MS Office, programming, Tally Prime and design courses at MindSpark IT Academy, Khandlana near Gangoh, Saharanpur.">
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Concept: dark "control-room" interface. Navy ground, logo-orange for action, cyan for data/tech detail, mono labels. */
 :root{--bg:#070b1a;--bg2:#0b1226;--card:#0e1630;--line:#1f2b52;--ink:#e9edff;--mut:#9aa6cc;--or:#ff8a1f;--or2:#ffb066;--cy:#3fe0ff;--bl:#3a62ff;
@@ -213,6 +213,13 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 .ttext ul{list-style:none;margin-bottom:28px;display:grid;gap:10px}
 .ttext li{padding-left:28px;position:relative}.ttext li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
 @media(max-width:920px){.trainer{grid-template-columns:1fr;gap:32px}}
+.fbadges{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.fbadges span{background:var(--card);border:1px solid rgba(255,138,31,.45);border-radius:14px;padding:10px 18px;color:var(--mut);font-size:.95rem}
+.fbadges b{color:var(--or);font-family:var(--disp);font-size:1.3rem;margin-right:4px}
+.fname{margin-bottom:16px}.fname b{display:block;font:800 1.5rem var(--disp);color:#fff}.fname span{color:var(--or);font-weight:600}
+.fquote{margin:0 0 22px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,138,31,.1),var(--card));max-width:560px}
+.fquote p{font:600 1.15rem/1.6 'Noto Sans Devanagari',var(--body);color:#fff;margin:0 0 6px}
+.fquote cite{font:500 .95rem 'Noto Sans Devanagari',var(--body);color:var(--or);font-style:normal}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px rgba(63,224,255,.25),0 40px 90px -25px rgba(58,98,255,.8)}}
@@ -328,11 +335,15 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 </div></section>
 
 <section id="trainer"><div class="wrap trainer">
-  <div class="tphoto rv"><img src="images/myself.jpg" alt="Your trainer at MindSpark IT Academy" loading="lazy"></div>
-  <div class="ttext rv"><p class="eyebrow">Meet your trainer</p><h2 class="title">Learn by doing, with personal guidance</h2>
-  <p>At MindSpark IT Academy every topic is followed by practice on a real computer, in small batches where your trainer knows your progress and helps you at your pace.</p>
+  <div class="tphoto rv"><img src="images/myself.jpeg" alt="Founder of MindSpark IT Academy" loading="lazy"></div>
+  <div class="ttext rv"><p class="eyebrow">Meet the Founder</p><h2 class="title">Learn from a working software engineer</h2>
+  <div class="fname"><b>Sumit Sharma</b><span>Founder &amp; Lead Trainer</span></div>
+  <div class="fbadges"><span><b>8+</b> years of experience</span><span><b>Software</b> Engineer</span></div>
+  <p>A Java and full-stack developer with 8+ years of experience in the software industry, brings real-world development practice into every class. Students learn how professionals write code, solve problems and build complete applications.</p>
+  <blockquote class="fquote" lang="hi"><p>“उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।”</p><cite>— स्वामी विवेकानंद</cite></blockquote>
   <ul><li>Hands-on practice in every class</li><li>Beginner friendly, step by step</li><li>Skills chosen for real jobs and businesses</li></ul>
-  <a class="btn btn-p" href="#contact">Enquire Now →</a></div>
+  <a class="btn btn-p" href="#contact">Talk to Us →</a>
+  </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -475,7 +486,7 @@ document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 /* Academy videos. Add more items: {t:"Title",d:"Short description",type:"mp4",src:"https://.../file.mp4"} or {t:"Title",d:"...",type:"youtube",id:"YOUTUBE_VIDEO_ID"} */
 const PREVIEW=false;
-const VIDEOS=[{t:"Classroom Tour",d:"Walk through our classroom and learning space.",type:"mp4",src:"videos/classroom-tour.mp4",poster:"images/poster.jpg"},{t:"Our Training Setup",d:"See our computer lab and training setup.",type:"mp4",src:"videos/training-setup.mp4",poster:"images/our-setup.jpg"}];
+const VIDEOS=[{t:"Classroom Tour",d:"Walk through our classroom and learning space.",type:"mp4",src:"videos/classroom-tour.mp4",poster:"images/poster.jpg"},{t:"Our Training Setup",d:"See our computer lab and training setup.",type:"mp4",src:"videos/training-setup.mp4",poster:"images/our-setup.png"}];
 const player=document.getElementById('player'),vlist=document.getElementById('vlist');
 function playV(i){const v=VIDEOS[i];
  if(PREVIEW){player.innerHTML=`<div class="vfake"><div><b>${v.t}</b>The video plays here on your hosted site.</div></div>`}
