@@ -1,4 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MindSpark IT Academy</title>
+<meta name="description" content="Computer, MS Office, programming, Tally Prime and design courses at MindSpark IT Academy, Khandlana near Gangoh, Saharanpur.">
+
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Concept: dark "control-room" interface. Navy ground, logo-orange for action, cyan for data/tech detail, mono labels. */
@@ -41,8 +48,12 @@ nav .btn{padding:9px 18px;font-size:0.9rem;color:#1a0b00}nav .btn:hover{color:#1
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%)}
 .hero-g{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .hero-g>*{min-width:0}
-.pill{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:0.8rem;color:var(--cy);border:1px solid var(--line);background:rgba(63,224,255,.06);padding:6px 14px;border-radius:999px;margin-bottom:22px}
-.pill i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.pill{display:inline-flex;gap:14px;align-items:center;flex-wrap:wrap;font:600 1.05rem/1.3 var(--body);color:#fff;border:1px solid rgba(255,138,31,.55);background:linear-gradient(135deg,rgba(255,138,31,.22),rgba(63,224,255,.1));padding:8px 22px 8px 8px;border-radius:999px;margin-bottom:28px;box-shadow:0 0 34px rgba(255,138,31,.25)}
+.pill .live{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--or),#ff5f1f);color:#1a0b00;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;padding:9px 18px;border-radius:999px}
+.pill .live i{width:9px;height:9px;border-radius:50%;background:#1a0b00;animation:ping 1.6s ease-out infinite}
+.pill .loc{display:inline-flex;align-items:center;gap:8px}
+.pill .loc svg{width:18px;height:18px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(26,11,0,.6)}100%{box-shadow:0 0 0 10px rgba(26,11,0,0)}}
 .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-bottom:20px;letter-spacing:-.02em}
 .hero p.sub{color:var(--mut);font-size:1.08rem;max-width:520px;margin-bottom:30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
@@ -65,7 +76,7 @@ nav .btn{padding:9px 18px;font-size:0.9rem;color:#1a0b00}nav .btn:hover{color:#1
 .tick span:before{content:"◆ ";color:var(--or)}
 @keyframes mv{to{transform:translateX(-50%)}}
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:-48px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px;position:relative;z-index:2}
 .stat{background:var(--card);padding:26px 22px;text-align:center}
 .stat b{display:block;font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--or)}.stat span{font-size:0.9rem;color:var(--mut);font-family:var(--mono)}
 /* why */
@@ -158,7 +169,10 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
  nav ul{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:20px 18px;border-bottom:1px solid var(--line)}
  nav ul.open{display:flex}
 }
-@media(max-width:600px){section{padding:64px 0}.grid3,.cards,.gal,.paths,.steps{grid-template-columns:1fr}.logo small{display:none}.herologo{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){section{padding:64px 0}.grid3,.cards,.gal,.paths,.steps{grid-template-columns:1fr}.logo small{display:none}
+ .pill{border-radius:22px;padding:8px 14px 8px 8px;gap:10px;font-size:1rem;display:flex;width:100%}
+ .pill .live{font-size:.85rem;padding:8px 14px}
+ .herologo .lg-full{width:110px}.stat b{font-size:1.6rem}.stats{margin-top:32px}.hero{padding:44px 0 60px}.mq.flat{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){.tick div,.caret{animation:none}html{scroll-behavior:auto}}
 .mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq.flat{border:0;background:none;margin-top:44px}
@@ -182,6 +196,8 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 @media(prefers-reduced-motion:reduce){.hero *,.rv,.mq-t,.grad,.term,.herologo{animation:none!important}}
 </style>
 
+</head>
+<body>
 <header><div class="wrap nav">
   <a href="#top" class="logo"><span class="lg lg-mark" role="img" aria-label="MindSpark IT Academy logo"></span>MindSpark <small>IT Academy</small></a>
   <nav><ul id="menu">
@@ -195,7 +211,7 @@ footer p+p{margin-top:6px;font-family:var(--mono);font-size:0.8rem}
 <main id="top">
 <section class="hero"><div class="orb"></div><div class="wrap hero-g">
   <div>
-    <span class="pill"><i></i>Admissions open · Khandlana, Saharanpur</span>
+    <span class="pill"><b class="live"><i></i>Admissions Open</b><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Khandlana, Saharanpur</span></span>
     <h1>Learn the skills that <span class="grad">power tomorrow's careers</span></h1>
     <p class="sub">Hands-on computer, MS Office, programming, accounting and design courses taught on real systems, in small batches, from your very first click to job-ready.</p>
     <div class="cta"><a class="btn btn-p" href="#contact">Enquire Now →</a><a class="btn btn-o" href="#courses">Explore Courses</a></div>
@@ -407,3 +423,6 @@ document.getElementById('enq').onsubmit=e=>{e.preventDefault();const f=new FormD
  const a=document.getElementById('wa-send');a.href='https://api.whatsapp.com/send?phone=919761003773&text='+t;a.classList.add('show')};
 document.querySelectorAll('.mq[data-items]').forEach(m=>{const a=m.dataset.items.split('|');m.innerHTML='<div class="mq-t">'+[...a,...a].map(w=>'<span>'+w+'</span>').join('')+'</div>'});
 </script>
+
+</body>
+</html>
