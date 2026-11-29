@@ -492,6 +492,25 @@ details[open]>summary:after{transform:rotate(180deg)}
 #rv-grid .review{flex:0 1 calc((100% - 40px)/3)}
 @media(max-width:920px){#rv-grid .review{flex-basis:calc((100% - 20px)/2)}}
 @media(max-width:600px){#rv-grid .review{flex-basis:100%}}
+
+/* ===== v10: 3D tilt (hero photo + course cards) ===== */
+.tiltwrap{transform-style:preserve-3d;will-change:transform}
+.course{transform-style:preserve-3d;background-image:radial-gradient(300px circle at var(--mx,50%) var(--my,-150%),rgba(255,138,31,.13),transparent 65%)}
+
+/* ===== v11: gallery with exterior photo ===== */
+.gal{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,250px))}
+.gal figure:nth-child(1){grid-column:1/3;grid-row:1}
+.gal figure:nth-child(2){grid-column:1;grid-row:2}
+.gal figure:nth-child(3){grid-column:2;grid-row:2}
+.gal figure:nth-child(4){grid-column:3;grid-row:1/3}
+.gal figure:nth-child(4) img{object-position:50% 40%}
+@media(max-width:920px){
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:none}
+ .gal figure{aspect-ratio:4/3;grid-column:auto!important;grid-row:auto!important}
+ .gal figure:nth-child(1){grid-column:1/3!important}
+ .gal figure:nth-child(4){grid-column:1/3!important;aspect-ratio:4/5}
+}
+@media(max-width:600px){.gal{grid-template-columns:1fr}.gal figure:nth-child(1),.gal figure:nth-child(4){grid-column:auto!important}}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "MindSpark IT Academy", "description": "Computer, MS Office, programming, Tally Prime and design courses in Khandlana near Gangoh, Saharanpur.", "telephone": "+91 9761003773", "email": "mindsparkitacademy@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Village & Post Khandlana", "addressLocality": "Gangoh", "addressRegion": "Uttar Pradesh", "postalCode": "247341", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "hasMap": "https://maps.app.goo.gl/whT5tKcbhAEM7a2J7", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Courses", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Computer Basics (CBC)"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Word"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Excel"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "PowerPoint"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Programming"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Databases"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Tally Prime"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Photoshop"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "CorelDRAW"}}]}}</script>
@@ -617,6 +636,7 @@ details[open]>summary:after{transform:rotate(180deg)}
     <figure class="rv"><img src="images/class-room1.jpeg" alt="MindSpark IT Academy computer lab" loading="lazy"><figcaption>01 · Computer Lab</figcaption></figure>
     <figure class="rv"><img src="images/class-room2.jpeg" alt="Our training setup" loading="lazy"><figcaption>02 · Our Setup</figcaption></figure>
     <figure class="rv"><img src="images/our-setup.jpg" alt="MindSpark IT Academy classroom" loading="lazy"><figcaption>03 · Our Classroom</figcaption></figure>
+    <figure class="rv"><img src="images/outside.jpeg" alt="MindSpark IT Academy entrance on Main Chowk, Khandlana" loading="lazy"><figcaption>04 · Academy Entrance</figcaption></figure>
   </div>
 </div></section>
 
@@ -991,6 +1011,31 @@ document.getElementById('pgrid').innerHTML=PROJECTS.length
    anim=d.animate({height:[start+'px',end+'px']},{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
    const cur=anim;let done=false;const end2=()=>{if(done)return;done=true;if(closing)d.open=false;d.style.overflow='';if(anim===cur)anim=null};
    cur.onfinish=cur.oncancel=end2;setTimeout(()=>{if(!done){try{cur.finish()}catch(_){}end2()}},420)})})
+})();
+
+/* 3D tilt that follows the mouse: hero photo and course cards (fine pointers only, off for reduced motion) */
+(function(){
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
+ const hs=document.querySelector('.heroshot'),hero=document.querySelector('.hero');
+ if(hs&&hero){
+  const w=document.createElement('div');w.className='tiltwrap';hs.parentNode.insertBefore(w,hs);w.appendChild(hs);
+  hero.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();
+   const dx=clamp((e.clientX-(r.left+r.width/2))/(innerWidth/2),1.2),dy=clamp((e.clientY-(r.top+r.height/2))/(innerHeight/2),1.2);
+   w.style.transition='transform .15s ease-out';
+   w.style.transform='perspective(1100px) rotateY('+(dx*7).toFixed(2)+'deg) rotateX('+(-dy*6).toFixed(2)+'deg)'});
+  hero.addEventListener('pointerleave',()=>{w.style.transition='transform .8s cubic-bezier(.2,.7,.2,1)';w.style.transform=''});
+ }
+ const cards=document.getElementById('cards');
+ if(cards){
+  cards.addEventListener('pointermove',e=>{const c=e.target.closest('.course');if(!c||c.classList.contains('rv'))return;
+   const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--mx',(px*100).toFixed(1)+'%');c.style.setProperty('--my',(py*100).toFixed(1)+'%');
+   c.style.transition='transform .1s ease-out,border-color .3s,box-shadow .3s';
+   c.style.transform='perspective(900px) rotateX('+((.5-py)*8).toFixed(2)+'deg) rotateY('+((px-.5)*10).toFixed(2)+'deg) translateY(-5px)'});
+  cards.addEventListener('pointerout',e=>{const c=e.target.closest('.course');if(!c||c.contains(e.relatedTarget))return;
+   c.style.transform='';c.style.transition='';c.style.removeProperty('--mx');c.style.removeProperty('--my')});
+ }
 })();
 </script>
 
