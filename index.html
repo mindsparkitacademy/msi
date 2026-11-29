@@ -476,6 +476,22 @@ details[open]>summary:after{transform:rotate(180deg)}
 .pcard{position:relative}
 .ptag{margin-top:auto}
 .sample-note{text-align:center;color:var(--mut);font-size:.9rem;margin-top:18px}
+
+/* ===== v9: Google reviews ===== */
+.gsum{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px;font-size:1.05rem}
+.gsum b{font:800 1.6rem var(--disp)}.gsum span:not(.stars){color:var(--mut)}.gsum .stars{margin:0}
+.g{width:22px;height:22px;flex:none}
+.review{display:flex;flex-direction:column;gap:12px;min-width:0}
+.review p{margin:0;font-size:.98rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rtop{display:flex;align-items:center;gap:12px}.rtop>div{flex:1;min-width:0}
+.rtop b{display:block;font:700 1rem var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rtop small{color:var(--mut)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--or2));color:#fff;font:700 1.1rem var(--disp)}
+.review .stars{margin:0}.review .stars span{display:inline-flex}
+.gsum .stars>span,.review .stars>span{color:#F59E0B}
+#rv-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+#rv-grid .review{flex:0 1 calc((100% - 40px)/3)}
+@media(max-width:920px){#rv-grid .review{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){#rv-grid .review{flex-basis:100%}}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "MindSpark IT Academy", "description": "Computer, MS Office, programming, Tally Prime and design courses in Khandlana near Gangoh, Saharanpur.", "telephone": "+91 9761003773", "email": "mindsparkitacademy@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Village & Post Khandlana", "addressLocality": "Gangoh", "addressRegion": "Uttar Pradesh", "postalCode": "247341", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "hasMap": "https://maps.app.goo.gl/whT5tKcbhAEM7a2J7", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Courses", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Computer Basics (CBC)"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Word"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "MS Excel"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "PowerPoint"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Programming"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Databases"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Tally Prime"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Photoshop"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "CorelDRAW"}}]}}</script>
@@ -627,10 +643,11 @@ details[open]>summary:after{transform:rotate(180deg)}
 <section id="reviews" class="light alt"><div class="wrap">
   <div class="center rv"><p class="eyebrow">Reviews</p><h2 class="title">See reviews on Google</h2>
   <p class="lead">Read what people have posted about MindSpark IT Academy on Google.</p></div>
+  <div class="gsum" id="gsum" hidden></div>
   <div class="grid3" id="rv-grid"></div>
-  <div class="gcta rv"><div><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></div>
-  <b>MindSpark IT Academy on Google</b><span>Opens our Google Maps listing with its reviews.</span></div>
-  <a class="btn btn-p" href="https://maps.app.goo.gl/whT5tKcbhAEM7a2J7" target="_blank" rel="noopener">Read Google Reviews</a></div>
+  <div class="gcta rv"><div>
+  <b>MindSpark IT Academy on Google</b><span>See every review on our Google Maps listing.</span></div>
+  <a class="btn btn-p" href="https://maps.app.goo.gl/whT5tKcbhAEM7a2J7" target="_blank" rel="noopener">Read All Google Reviews</a></div>
 </div></section>
 
 <section id="faq" class="light"><div class="wrap">
@@ -819,9 +836,38 @@ figs.forEach((f,i)=>f.onclick=()=>lbShow(i));
 lb.onclick=e=>{if(!e.target.closest('.lbn'))lb.classList.remove('open')};
 lb.querySelector('.prev').onclick=e=>{e.stopPropagation();lbShow(li-1)};lb.querySelector('.next').onclick=e=>{e.stopPropagation();lbShow(li+1)};
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')lbShow(li+1);if(e.key==='ArrowLeft')lbShow(li-1)});
-/* student voices: add items like {name:"Student name",course:"MS Excel",text:"Short review"} and the section appears */
-const REVIEWS=[];
-if(REVIEWS.length){document.getElementById('rv-grid').innerHTML=REVIEWS.map(r=>`<div class="review rv"><p>“${r.text}”</p><b>${r.name}</b><span>${r.course}</span></div>`).join('');document.getElementById('reviews').hidden=false}
+/* ===== Google reviews =====
+   Option A (live, recommended): fill GOOGLE_PLACE_ID and GOOGLE_API_KEY. The page then loads up to 5 reviews straight from Google Places API (New)
+            and always shows the current ones. Restrict the key to this website (HTTP referrer) and to the Places API in Google Cloud.
+   Option B (manual): paste reviews copied exactly from your Google listing into REVIEWS:
+            {name:"Reviewer name", rating:5, text:"Exact review text", when:"2 months ago"}
+   If both are empty, only the "Read Google Reviews" button is shown. */
+const GOOGLE_PLACE_ID='',GOOGLE_API_KEY='';
+const GOOGLE_RATING=null,GOOGLE_COUNT=null;   /* optional, for Option B: e.g. 5.0 and 7 (only if they match your listing) */
+const REVIEWS=[
+ {name:"Gaurav Kumar",rating:5,text:"The teachers explain concepts very clearly and always motivate students to do their best.",when:"Edited 10 months ago"},
+ {name:"Sunny Kumar",rating:5,text:"I had a great experience at MindSpark IT Academy.",when:"a year ago"},
+ {name:"Abhi Pandit",rating:5,text:"Best &. Future advantage academy",when:"a year ago"}
+];
+(function(){
+ const grid=document.getElementById('rv-grid'),sum=document.getElementById('gsum');
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const G='<svg class="g" viewBox="0 0 24 24" aria-label="Google"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
+ const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>';
+ const stars=n=>'<span class="stars" role="img" aria-label="'+esc(n)+' out of 5 stars">'+Array.from({length:5},(_,i)=>'<span style="opacity:'+(i<Math.round(n)?1:.25)+'">'+star+'</span>').join('')+'</span>';
+ function show(list,rating,count){
+  if(!list.length)return;
+  grid.innerHTML=list.slice(0,5).map(r=>'<article class="review rv"><div class="rtop"><span class="av">'+esc((r.name||'?').trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.when||'')+'</small></div>'+G+'</div>'+(r.rating?stars(r.rating):'')+'<p>'+esc(r.text)+'</p></article>').join('');
+  if(rating){sum.innerHTML=G+'<b>'+esc(Number(rating).toFixed(1))+'</b>'+stars(rating)+(count?'<span>'+esc(count)+' Google reviews</span>':'');sum.hidden=false}
+  const ob=window.__rvObserve;if(ob)ob(grid)}
+ if(REVIEWS.length){show(REVIEWS,GOOGLE_RATING,GOOGLE_COUNT)}
+ else if(GOOGLE_PLACE_ID&&GOOGLE_API_KEY){
+  fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(GOOGLE_PLACE_ID)+'?fields=rating,userRatingCount,reviews&languageCode=en&key='+encodeURIComponent(GOOGLE_API_KEY))
+   .then(r=>r.ok?r.json():Promise.reject(r.status))
+   .then(d=>show((d.reviews||[]).map(r=>({name:r.authorAttribution&&r.authorAttribution.displayName,rating:r.rating,text:(r.text&&r.text.text)||(r.originalText&&r.originalText.text)||'',when:r.relativePublishTimeDescription})).filter(r=>r.text),d.rating,d.userRatingCount))
+   .catch(()=>{});
+ }
+})();
 
 /* ===== coding visuals: network canvas, typing code ===== */
 (function(){
@@ -925,6 +971,7 @@ document.getElementById('pgrid').innerHTML=PROJECTS.length
   if(n.querySelectorAll)n.querySelectorAll('.rv').forEach(el=>{prep(el);io.observe(el)})}
  watch(document);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)watch(n)}))).observe(document.getElementById('cards'),{childList:true});
+ window.__rvObserve=watch;
 })();
 /* smooth FAQ accordion (height animation with the Web Animations API) */
 (function(){
