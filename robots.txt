@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mindsparkitacademy.github.io/msi/sitemap.xml
