@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070b1a">
+<title>MindSpark IT Academy — Virtual Campus</title>
+<style>
+:root{--bg:#070b1a;--panel:#0d1730;--line:#2b3b62;--ink:#eef3ff;--muted:#a9b5d8;--orange:#ff8a1f;--cyan:#3fe0ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#050a18c9}
+.card{width:min(620px,100%);padding:30px;border:1px solid var(--line);border-radius:22px;background:#0a1329f2;box-shadow:0 25px 90px #0009}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:12px 0}h1 span{color:var(--orange)}
+p{color:var(--muted)}.primary,.secondary{padding:12px 17px;border-radius:11px;border:1px solid transparent;font-weight:800}
+.primary{background:linear-gradient(135deg,#ff9b37,#ff641f);color:#211000}.secondary{background:#172342;color:#fff;border-color:#34466f}
+#hud{position:fixed;z-index:3;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+#brand,#status{background:#081127df;border:1px solid var(--line);border-radius:11px;padding:8px 12px;backdrop-filter:blur(8px)}
+#brand b{display:block}#brand small{color:var(--orange);font-size:10px}#status{font-size:11px;color:var(--muted)}
+#hint{position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);background:#081127e8;border:1px solid var(--line);border-radius:30px;padding:9px 14px;white-space:nowrap;max-width:95vw;text-align:center}
+kbd{background:#263656;border:1px solid #53688f;border-radius:5px;padding:2px 5px}
+#panel{position:fixed;z-index:6;right:16px;top:50%;transform:translate(15px,-50%);opacity:0;pointer-events:none;width:min(360px,calc(100vw - 28px));max-height:75vh;overflow:auto;background:#0a142cf2;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+#panel.open{opacity:1;pointer-events:auto;transform:translate(0,-50%)}#panel h2{margin:8px 0}#panel .close{float:right;background:#192747;color:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+.course{padding:10px;margin:8px 0;background:#111f3d;border:1px solid #2a3c64;border-radius:10px}.course small{display:block;color:var(--muted)}
+#mobile{display:none;position:fixed;z-index:4;bottom:0;left:0;right:0;height:170px;pointer-events:none}
+#stickBase{position:absolute;left:18px;bottom:20px;width:112px;height:112px;border-radius:50%;background:#0b1730c9;border:1px solid #8194c866;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:#ff8a1fe8;border:1px solid #ffd1a2}
+#look{position:absolute;right:0;bottom:0;width:55%;height:100%;pointer-events:auto;touch-action:none}
+#tap{position:absolute;right:24px;bottom:42px;width:60px;height:60px;border-radius:50%;border:1px solid #ffd1a2;background:#ff8a1f;color:#211000;font-weight:900;pointer-events:auto}
+#fallback{display:none;position:fixed;inset:0;z-index:10;overflow:auto;padding:25px;background:#081127}
+#fallback article{max-width:650px;margin:8vh auto;padding:25px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+@media(max-width:700px){#mobile{display:block}#hint{bottom:185px;font-size:11px}#panel{top:auto;bottom:175px;right:10px;transform:translateY(12px);max-height:52vh}#panel.open{transform:none}.card{padding:23px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="intro"><section class="card"><div class="kicker">MindSpark IT Academy · Virtual Campus</div><h1>Step inside.<br><span>Explore what you can learn.</span></h1><p>Walk through a first-person 3D preview of the academy. Visit a computer workstation to explore learning paths, or approach the entrance information point.</p><p>Desktop: WASD + mouse + E. Mobile: joystick + swipe + tap.</p><button class="primary" id="enter">Enter Virtual Campus ↗</button> <button class="secondary" id="controls">Controls</button></section></div>
+<div id="hud"><div id="brand"><b>MindSpark IT Academy</b><small>3D VIRTUAL CAMPUS · PHASE 1</small></div><div id="status">Ready</div></div>
+<div id="hint">Move with <kbd>W A S D</kbd> · look with mouse · interact with <kbd>E</kbd></div>
+<div id="panel"><button class="close" id="close">×</button><div id="panelContent"></div></div>
+<div id="mobile"><div id="stickBase"><div id="stick"></div></div><div id="look"></div><button id="tap">TAP</button></div>
+<div id="fallback"><article><div class="kicker">MindSpark IT Academy</div><h2>3D tour unavailable</h2><p>This browser or device could not start WebGL. Please try an updated Chrome browser with hardware acceleration enabled.</p><a href="../">Return to the academy website</a></article></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id), mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+let scene,camera,renderer,started=false,locked=false,active=null,panelOpen=false;
+const player={x:0,y:1.65,z:5.2,yaw:0,pitch:0},move={f:0,r:0},keys={},targets=[],walls=[];
+const ray=new THREE.Raycaster(),clock=new THREE.Clock();
+const mat=(c,rough=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const M={floor:mat(0xbcb9b2),wall:mat(0xe9e5dd),wood:mat(0x82583c),desk:mat(0x8e2932),dark:mat(0x202633),metal:mat(0x818994,.35),screen:mat(0x101c2c),white:mat(0xf7f5ef)};
+function box(x,y,z,w,h,d,m,collide=false){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(collide)walls.push({x,z,w,d});return o}
+function target(x,y,z,w,h,d,kind,label){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));o.position.set(x,y,z);o.userData={kind,label};scene.add(o);targets.push(o)}
+function makeComputer(x,z){
+ box(x,.78,z,1.35,.13,.65,M.desk);for(const dx of [-.58,.58])for(const dz of [-.23,.23])box(x+dx,.38,z+dz,.07,.75,.07,M.dark);
+ box(x,1.22,z-.12,.62,.48,.08,M.dark);box(x,1.23,z-.07,.54,.36,.015,mat(0x183a50,.3));box(x,1.0,z-.12,.08,.2,.08,M.metal);
+ box(x,.88,z+.12,.52,.035,.18,M.dark);box(x+.4,.9,z+.12,.08,.04,.11,M.metal);
+ box(x,.52,z+.72,.42,.08,.42,M.dark);box(x,.85,z+1,.43,.48,.07,M.dark);
+ target(x,1.3,z-.13,1.0,.95,.5,'courses','Computer workstation');
+}
+function build(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xaebdca);scene.fog=new THREE.Fog(0xaebdca,18,38);
+ camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.08,90);
+ renderer=new THREE.WebGLRenderer({antialias:!mobile,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.2:1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=!mobile;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;$('stage').appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x55566b,1.4));const sun=new THREE.DirectionalLight(0xfff1dc,1.5);sun.position.set(-4,9,6);sun.castShadow=!mobile;scene.add(sun);
+ // Provisional room geometry: confirm dimensions and layout against full reference photos before treating as accurate.
+ box(0,-.13,0,12,.25,14,M.floor);box(0,3.5,0,12,.18,14,M.white);
+ box(-6,1.75,0,.18,3.5,14,M.wall,true);box(6,1.75,0,.18,3.5,14,M.wall,true);box(0,1.75,-7,12,3.5,.18,M.wall,true);
+ box(-4.7,1.75,7,2.6,3.5,.18,M.wall,true);box(4.7,1.75,7,2.6,3.5,.18,M.wall,true);box(0,3.12,7,6.8,.75,.18,M.wood);
+ box(0,1.8,-6.84,7,2.8,.05,M.wood);box(0,2.5,-6.79,4.6,.95,.025,mat(0x12213e));
+ for(let i=0;i<3;i++)makeComputer(-3.7+i*2.55,-3.1);for(let i=0;i<2;i++)makeComputer(-2.3+i*2.7,1.6);
+ box(0,.7,-5.35,2.8,.12,.9,M.desk);box(0,.37,-5.35,2.6,.58,.08,M.dark);
+ target(0,1.5,5.7,2.5,2,.8,'welcome','Classroom entrance');
+ // Entrance/threshold connected to classroom. Dimensions are illustrative until measured.
+ box(0,-.12,9.5,8,.2,5,M.floor);box(-4,1.55,9.5,.16,3.1,5,M.wall,true);box(4,1.55,9.5,.16,3.1,5,M.wall,true);box(0,3.15,9.5,8,.15,5,M.white);
+ target(0,1.3,11,2.4,2,.6,'contact','Academy information');
+}
+function openPanel(kind){
+ panelOpen=true;$('panel').classList.add('open');let content='';
+ if(kind==='courses')content='<div class="kicker">Learning station</div><h2>Choose your learning path</h2><p>Practical computer education with guided, hands-on learning.</p><div class="course"><b>Computer & Office Skills</b><small>Computer Basics · MS Office · Typing</small></div><div class="course"><b>Programming & Technology</b><small>C · C++ · Java · Python · SQL & Databases</small></div><div class="course"><b>Accounting & Design</b><small>Tally Prime · Photoshop · CorelDRAW</small></div><p>Ask the academy for current batches, duration and availability.</p><a class="primary" href="https://mindsparkitacademy.github.io/msi/#courses">View courses</a>';
+ else if(kind==='welcome')content='<div class="kicker">Welcome</div><h2>Welcome to MindSpark</h2><p>Explore a practical learning environment where digital skills move from concepts to hands-on practice.</p><p>Walk to a computer workstation and interact to discover courses.</p><a class="secondary" href="../">Main website</a>';
+ else content='<div class="kicker">Admission & contact</div><h2>Let’s plan your next step.</h2><p>Connect with MindSpark IT Academy for course details, admissions, fees and batch timings.</p><div class="course"><b>MindSpark IT Academy</b><small>Khandlana, Uttar Pradesh</small></div><a class="primary" href="https://mindsparkitacademy.github.io/msi/#contact">Contact details</a>';
+ $('panelContent').innerHTML=content;
+}
+function closePanel(){panelOpen=false;$('panel').classList.remove('open')}
+function forward(){return new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw))}
+function update(dt){
+ if(!panelOpen){const f=forward(),r=new THREE.Vector3(-f.z,0,f.x),v=new THREE.Vector3().addScaledVector(f,move.f).addScaledVector(r,move.r);if(v.lengthSq()>1)v.normalize();v.multiplyScalar(3.1*dt);
+ let nx=player.x+v.x,nz=player.z+v.z;for(const c of walls){const cx=THREE.MathUtils.clamp(nx,c.x-c.w/2,c.x+c.w/2),cz=THREE.MathUtils.clamp(nz,c.z-c.d/2,c.z+c.d/2);if((nx-cx)**2+(nz-cz)**2<.28**2){nx=player.x;nz=player.z;}}player.x=THREE.MathUtils.clamp(nx,-5.5,5.5);player.z=THREE.MathUtils.clamp(nz,-5.8,12.1);}
+ camera.position.set(player.x,player.y,player.z);camera.rotation.order='YXZ';camera.rotation.y=player.yaw;camera.rotation.x=player.pitch;
+ ray.setFromCamera(new THREE.Vector2(0,0),camera);const hit=ray.intersectObjects(targets)[0];active=hit&&hit.distance<3.2?hit.object:null;
+ $('hint').innerHTML=active?(mobile?'Tap TAP':'Press <kbd>E</kbd>')+' · '+active.userData.label:(mobile?'Joystick to move · swipe to look':'WASD move · mouse look · E interact');
+}
+function interact(){if(panelOpen){closePanel();return}if(active)openPanel(active.userData.kind)}
+function loop(){if(!started||document.hidden)return;requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);update(dt);renderer.render(scene,camera)}
+function start(){started=true;$('intro').style.display='none';clock.start();if(!mobile)renderer.domElement.requestPointerLock?.();loop()}
+function look(dx,dy){player.yaw-=dx*.0024;player.pitch=THREE.MathUtils.clamp(player.pitch-dy*.0024,-1.2,1.2)}
+function controls(){
+ document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyW'||e.code==='ArrowUp')move.f=1;if(e.code==='KeyS'||e.code==='ArrowDown')move.f=-1;if(e.code==='KeyA'||e.code==='ArrowLeft')move.r=-1;if(e.code==='KeyD'||e.code==='ArrowRight')move.r=1;if(e.code==='KeyE')interact();if(e.code==='Escape')closePanel()});
+ document.addEventListener('keyup',e=>{if(['KeyW','KeyS','ArrowUp','ArrowDown'].includes(e.code))move.f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);if(['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code))move.r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);keys[e.code]=false});
+ document.addEventListener('pointerlockchange',()=>{$('status').textContent=document.pointerLockElement?'Mouse look active':'Click to resume · ESC to pause'});
+ document.addEventListener('mousemove',e=>{if(document.pointerLockElement&&!panelOpen)look(e.movementX,e.movementY)});
+ renderer.domElement.addEventListener('click',()=>{if(!mobile&&started&&!document.pointerLockElement&&!panelOpen)renderer.domElement.requestPointerLock?.()});
+ $('enter').onclick=start;$('controls').onclick=()=>alert(mobile?'Joystick: move · swipe right: look · TAP: interact':'WASD: move · mouse: look · E: interact · ESC: close panel');$('close').onclick=closePanel;$('tap').onclick=interact;
+ const base=$('stickBase'),stick=$('stick');let sid=null,origin=null;
+ base.addEventListener('pointerdown',e=>{sid=e.pointerId;origin={x:e.clientX,y:e.clientY};base.setPointerCapture(sid)});
+ base.addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;let dx=e.clientX-origin.x,dy=e.clientY-origin.y,l=Math.hypot(dx,dy),k=Math.min(1,38/Math.max(1,l));dx*=k;dy*=k;stick.style.transform=`translate(${dx}px,${dy}px)`;move.r=dx/38;move.f=-dy/38});
+ const reset=e=>{if(e.pointerId!==sid)return;sid=null;stick.style.transform='';move.f=move.r=0};base.addEventListener('pointerup',reset);base.addEventListener('pointercancel',reset);
+ const zone=$('look');let lid=null,last=null;zone.addEventListener('pointerdown',e=>{lid=e.pointerId;last={x:e.clientX,y:e.clientY};zone.setPointerCapture(lid)});
+ zone.addEventListener('pointermove',e=>{if(e.pointerId!==lid)return;look(e.clientX-last.x,e.clientY-last.y);last={x:e.clientX,y:e.clientY}});
+ zone.addEventListener('pointerup',()=>lid=null);zone.addEventListener('pointercancel',()=>lid=null);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){move.f=move.r=0;if(document.pointerLockElement)document.exitPointerLock()}else if(started)loop()});
+}
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.2:1.6))}
+try{build();controls();addEventListener('resize',resize);$('status').textContent='Ready to explore'}catch(e){console.error(e);$('fallback').style.display='block';$('intro').style.display='none'}
+</script>
+</body>
+</html>
